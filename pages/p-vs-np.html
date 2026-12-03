@@ -113,6 +113,7 @@ figure {
 }
 .tc-status {
   margin: 0.5em 0 0;
+  text-wrap: balance;
 }
     </style>
 </head>
@@ -197,7 +198,7 @@ figure {
 
   <p>Take a classic $NP$-complete problem like <strong>3-Coloring</strong>. Imagine a map (or a graph $G = (V, E)$) with $n$ regions, and you want to color every region red, green, or blue so that no two touching regions share a color.</p>
 
-  <p>Checking a finished map is effortless: just scan the borders in linear time, $O(\vert{}V\vert{} + \vert{}E\vert{})$. Finding a valid coloring from scratch in the worst case is believed to take exponential time.</p>
+  <p>Checking a finished map is effortless: just scan the borders in linear time, $O(\vert{}V\vert{} + \vert{}E\vert{})$. Finding a valid coloring from scratch in the worst case is believed to take more than polynomial time.</p>
 
   <figure id="three-coloring">
     <svg class="tc-svg" viewBox="13.6 12.4 336.1 251.8" role="group" aria-label="A graph with 10 vertices and 19 edges, each vertex colored red, green or blue">
@@ -262,7 +263,7 @@ figure {
         <text data-i="9" x="37.6" y="197.8">R</text>
       </g>
     </svg>
-    <p class="tc-status" role="status">&#10007; Checked 19 edges: 2 conflicts.</p>
+    <p class="tc-status" role="status">&#10007; Checked 19 edges: 2 conflicts. Click a node to change its color.</p>
   </figure>
 
   <p>Now look at what an AI model like a Transformer actually is. Every forward pass takes polynomial time in the context length $L$ (roughly $O(L^2 d + L d^2)$). Suppose an AI can take <em>any</em> graph of size $n$, think for a capped, polynomial number of tokens $\text{poly}(n)$, and reliably output a valid 3-coloring whenever one exists.</p>
@@ -281,7 +282,7 @@ figure {
 
   <p>Think about how humans discover a new algorithm. We start by checking examples and verifying patterns. Once we spot the underlying structure, we compress it into a rule. AI does the exact same thing at scale: it ingests verifiable data, compresses the regularities, and outputs generalizable procedures.</p>
 
-  <p>In <strong>Computational Learning Theory</strong> (specifically Leslie Valiant's PAC learning framework), this isn't just a loose analogy—it is a formal equivalence. Learning a concept from data reduces to <strong>Empirical Risk Minimization (ERM)</strong>: given a set of observations, find the smallest, simplest hypothesis (a compact circuit or program) that explains the data.</p>
+  <p>In <strong>Computational Learning Theory</strong> (specifically Leslie Valiant's PAC learning framework), this isn't just a loose analogy—it is a formal reduction. Learning a concept from data reduces to <strong>Empirical Risk Minimization (ERM)</strong>: given a set of observations, find the smallest, simplest hypothesis (a compact circuit or program) that explains the data.</p>
 
   <ul>
     <li><strong>Verifying</strong> whether a candidate rule fits the data is fast ($P$).</li>
@@ -294,16 +295,20 @@ figure {
 
   <ul>
     <li><strong>If</strong> $P = NP$, checking collapses into finding. Every efficiently verifiable pattern in the universe becomes efficiently learnable. Anything whose solution you can recognize, a bounded intelligence can eventually learn to solve. The hull can grow to anything that can be checked.</li>
-    <li><strong>If</strong> $P \neq NP$ (and specifically if <strong>one-way functions</strong> exist, which is the foundation of modern cryptography), then <strong>pseudorandom functions</strong> exist. These are simple, polynomial-time rules whose outputs are computationally indistinguishable from pure random noise to <em>any</em> polynomial-time learner—human or AI. In that world, there are simple, deterministic laws in the universe that no bounded intelligence can ever learn from data, no matter how much compute you throw at it. The hull has a real limit, and it is the same limit for humans and AI.</li>
+    <li><strong>If</strong> $P \neq NP$ (and specifically if <strong>one-way functions</strong> exist, which is the foundation of modern cryptography), then <strong>pseudorandom functions</strong> exist. These are simple, polynomial-time rules whose outputs are computationally indistinguishable from pure random noise to <em>any</em> polynomial-time learner—human or AI. In that world, there are simple, deterministic laws in the universe that no bounded intelligence can ever learn from data, no matter how many examples it sees. The hull has a real limit, and it is the same limit for humans and AI.</li>
   </ul>
 
   <p>Which leaves us with two possibilities.</p>
 
   <p>Either $P = NP$, and unbounded AI optimism is completely justified—every verifiable problem in math and computer science will eventually yield to bounded computation.</p>
 
-  <p>One fascinating thing about that first possibility: checking a proof is fast, so <em>finding</em> a proof is itself an $NP$ search problem. If $P = NP$, finding a proof becomes about as easy as checking one, so an AI that really can solve everything could also find the proof of $P = NP$ itself. Kurt Gödel asked essentially this question in a <a href="https://www.cs.princeton.edu/~chazelle/courses/BIB/goedel-letter.pdf">1956 letter to John von Neumann</a>, fifteen years before $P$ vs. $NP$ was formally stated. The catch is Gödel's own incompleteness theorem: some true statements cannot be proved from our axioms, and nobody has ruled out that $P = NP$ is one of them.</p>
+  <p>And one of those verifiable problems is $P$ vs. $NP$ itself. A proof is something you can check, so finding a proof is a search problem like any other. If $P = NP$, finding a proof becomes about as easy as checking one, and that includes the proof of $P = NP$. Kurt Gödel asked essentially this question in a <a href="https://www.cs.princeton.edu/~chazelle/courses/BIB/goedel-letter.pdf">1956 letter to John von Neumann</a>, fifteen years before $P$ vs. $NP$ was formally stated.</p>
+
+  <p>AI is already trained to do this kind of search. In reinforcement learning, the model tries answers, a verifier like Lean marks the ones that work, and those get compressed into the weights, so next time the model finds them without searching. Every round turns a little more checking into finding. If $P = NP$, nothing stops that from going all the way, so I think the stronger AI gets, the more likely it is that AI finds this proof for us. The catch is Gödel's own incompleteness theorem, which says some true statements cannot be proved from our axioms. Nobody has ruled out that $P = NP$ is one of them.</p>
 
   <p>Or $P \neq NP$, and the only reason humans and AI can learn at all is that <strong>nature isn't actively trying to trick us</strong>. Unlike a cryptographer deliberately scrambling data with SHA-256 to lock out attackers, the universe doesn't design worst-case puzzles to hide its laws. Instead, it hands us structured, low-complexity patterns where compression actually works.</p>
+
+  <p>In that world, training has to get stuck somewhere, on the cases with no structure left to compress. Proving that we live in that world is hard too, because Razborov and Rudich's paper <a href="https://doi.org/10.1006/jcss.1997.1494"><em>Natural Proofs</em></a> showed that the same pseudorandom functions that block learning also block a whole family of proofs that $P \neq NP$. One answer would help us find it. The other would help hide itself.</p>
 
   <p>So the next time someone tells you AI is going to solve <em>everything</em>, ask them if they mean everything in nature, or <em>literally</em> everything. If they mean the latter, welcome them to the club—they're betting&nbsp;on&nbsp;$P = NP$.</p>
 </article>
