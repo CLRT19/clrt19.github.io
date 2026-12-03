@@ -76,6 +76,10 @@ blockquote {
 .pub-award {
   font-weight: 600;
 }
+.pub-note {
+  font-size: 0.85em;
+  color: #666;
+}
 
 .self-author {
   @include bold;

@@ -14,7 +14,7 @@
        conf?)
   (conf (format "~a (~a)" name short) short to-appear?))
 
-(struct pub (key title conference slides? video-url url paper-url award authors)
+(struct pub (key title conference slides? video-url url paper-url award note authors)
   #:constructor-name mk-publication)
 (define/contract (mk-pub
                   key
@@ -25,6 +25,7 @@
                   #:url [url null]
                   #:paper-url [paper-url #f]
                   #:award [award #f]
+                  #:note [note #f]
                   #:authors authors)
   (->* (string?
         #:title any/c
@@ -34,9 +35,10 @@
         #:video-url (or/c string? null)
         #:url (or/c string? null)
         #:paper-url (or/c string? #f)
-        #:award (or/c string? #f))
+        #:award (or/c string? #f)
+        #:note any/c)
        pub?)
-  (mk-publication key title conference slides? video-url url paper-url award authors))
+  (mk-publication key title conference slides? video-url url paper-url award note authors))
 (define (pub-published? pub)
   (not (conf-to-appear? (pub-conference pub))))
 
@@ -107,6 +109,8 @@
  @html/authors[pub]
  @(let ([award (pub-award pub)])
     (if award @div[class: "pub-award"]{@award} ""))
+ @(let ([note (pub-note pub)])
+    (if note @div[class: "pub-note"]{@note} ""))
  })
 
 ;; The publication list
@@ -115,9 +119,17 @@
 (define (pubs)
   (let* ([chris* @span[class: "self-author"]{Linrong Cai*}]
          [chris @span[class: "self-author"]{Linrong Cai}]
+         [dagger (entity 'dagger)]
+         [chris-core @span[class: "self-author"]{Linrong Cai@dagger}]
 
          [pub-list
           (list
+            (mk-pub "xstack:arxiv2026"
+                    #:title "XStack: A Benchmark for ML Repo Migration"
+                    #:conference (mk-conference "arXiv preprint" "arXiv 2026")
+                    #:url "https://zlab-princeton.github.io/XStack/"
+                    #:paper-url "https://arxiv.org/pdf/2611.08472"
+                    #:authors (list chris "Taiming Lu" "Haozhe Chen" "Zhuang Liu"))
             (mk-pub "vero:eccv2026"
                     #:title "Vero: An Open RL Recipe for General Visual Reasoning"
                     #:conference (mk-conference
@@ -141,5 +153,27 @@
                     #:url "https://arxiv.org/pdf/2309.04344"
                     #:award "Best Paper Honorable Mention"
                     #:authors (list "Dyah Adila*" "Changho Shin*" chris "Frederic Sala"))
+            (mk-pub "persist:arxiv2026"
+                    #:title "Learning to Persist in Visual Search"
+                    #:conference (mk-conference "arXiv preprint" "arXiv 2026")
+                    #:url "https://arxiv.org/abs/2611.36436"
+                    #:paper-url "https://arxiv.org/pdf/2611.36436"
+                    #:note (list "* project lead, " dagger " core contributor")
+                    #:authors (list (list "Gabriel Sarch*" dagger) (list "Haoyang Wu" dagger) (list "Yipeng Zhang" dagger)
+                                    chris-core "Katerina Fragkiadaki" "Danqi Chen" "Zhuang Liu"))
+            (mk-pub "imagegen-reasoning:arxiv2026"
+                    #:title "Can image generation help visual reasoning? An empirical study"
+                    #:conference (mk-conference "arXiv preprint" "arXiv 2026")
+                    #:url "https://arxiv.org/abs/2611.34935"
+                    #:paper-url "https://arxiv.org/pdf/2611.34935"
+                    #:note "Mentored undergraduate students on this project."
+                    #:authors (list "Xueyang Yu" "Yifan Jing" "Taiming Lu" chris "Zhipeng Cai" "Yunyang Xiong" "Gabriel Sarch" "Zhuang Liu"))
+            (mk-pub "occludebench:arxiv2026"
+                    #:title "OccludeBench: Can VLMs Find What's Missing?"
+                    #:conference (mk-conference "arXiv preprint" "arXiv 2026, CVPR 2026 ViSCALE")
+                    #:url "https://arxiv.org/abs/2610.13790"
+                    #:paper-url "https://arxiv.org/pdf/2610.13790"
+                    #:note "Mentored three Princeton undergraduates on this project."
+                    #:authors (list "Jasin Cekinmez" "Addison J. Wu" "Ryo Mitsuhashi" chris "Xingyu Fu" "Zhuang Liu"))
            )])
     (map html/pub pub-list)))
