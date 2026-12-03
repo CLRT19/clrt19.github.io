@@ -74,7 +74,8 @@
    @;@a[href: "pages/courses.html"]{Courses} @entity['middot]
    @;@|cv-link| @entity['middot]
    @;@a[href: "https://www.linkedin.com/in/clrt19"]{LinkedIn}
-   @a[href: "https://github.com/CLRT19"]{GitHub}}
+   @a[href: "https://github.com/CLRT19"]{GitHub} @entity['middot]
+   @a[href: "pages/p-vs-np.html"]{Blog}}
   }
   @img[class: "portrait"
        alt: "Chris Cai picture"
