@@ -288,6 +288,8 @@ figure {
     <li><strong>Finding</strong> the simplest rule that fits the data—essentially automating Occam's Razor—is an $NP$ search problem.</li>
   </ul>
 
+  <p>Remember the question from earlier: how did the convex hull get built in the first place? This is how. The rubber band only moves when someone finds a new pin outside it and checks that it holds. So asking how far the hull can grow is really asking how much can be learned.</p>
+
   <p>Look at the two worlds this leaves us with:</p>
 
   <ul>
@@ -298,6 +300,8 @@ figure {
   <p>Which leaves us with two possibilities.</p>
 
   <p>Either $P = NP$, and unbounded AI optimism is completely justified—every verifiable problem in math and computer science will eventually yield to bounded computation.</p>
+
+  <p>One fascinating thing about that first possibility: checking a proof is fast, so <em>finding</em> a proof is itself an $NP$ search problem. If $P = NP$, finding a proof becomes about as easy as checking one, so an AI that really can solve everything could also find the proof of $P = NP$ itself. Kurt Gödel asked essentially this question in a <a href="https://www.cs.princeton.edu/~chazelle/courses/BIB/goedel-letter.pdf">1956 letter to John von Neumann</a>, fifteen years before $P$ vs. $NP$ was formally stated. The catch is Gödel's own incompleteness theorem: some true statements cannot be proved from our axioms, and nobody has ruled out that $P = NP$ is one of them.</p>
 
   <p>Or $P \neq NP$, and the only reason humans and AI can learn at all is that <strong>nature isn't actively trying to trick us</strong>. Unlike a cryptographer deliberately scrambling data with SHA-256 to lock out attackers, the universe doesn't design worst-case puzzles to hide its laws. Instead, it hands us structured, low-complexity patterns where compression actually works.</p>
 
