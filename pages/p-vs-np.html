@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>If You Think AI Can Solve Everything, You Already Believe P = NP</title>
+    <link rel="stylesheet" href="../assets/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,600,600i">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+/* Fonts, colors and layout come from ../assets/main.css, as on the other pages. */
+.back {
+  display: block;
+  margin-bottom: 1em;
+}
+.katex {
+  font-size: 1.1em;
+  white-space: nowrap;
+}
+p, li {
+  text-wrap: pretty;
+}
+h1 .katex {
+  font-size: 1em;
+}
+h1 {
+  margin-bottom: 0.2em;
+}
+li {
+  margin-bottom: 0.5em;
+}
+figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+.date, .tc-status {
+  font-size: 0.85em;
+  color: #666;
+}
+.date {
+  margin-top: 0;
+}
+.comic {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 3-coloring graph */
+.tc-svg {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+.tc-e {
+  stroke: #999;
+  stroke-width: 2;
+}
+.tc-n {
+  fill: #e3e3e3;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.tc-n[data-c="1"] { fill: #ec4647; }
+.tc-n[data-c="2"] { fill: #008a17; }
+.tc-n[data-c="3"] { fill: #257de0; }
+.tc-live .tc-n {
+  cursor: pointer;
+}
+.tc-n:focus {
+  outline: none;
+}
+.tc-n:focus-visible {
+  stroke: #1a1a1a;
+}
+.tc-l text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+/* A conflicting edge is marked by shape, not only by color: a heavy line and a cross. */
+.tc-x {
+  display: none;
+  pointer-events: none;
+}
+.tc-x.on {
+  display: inline;
+}
+.tc-x line {
+  stroke: #1a1a1a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.tc-x circle {
+  fill: #fff;
+  stroke: #1a1a1a;
+  stroke-width: 2;
+}
+.tc-x path {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tc-status {
+  margin: 0.5em 0 0;
+}
+    </style>
+</head>
+
+<body>
+
+<a class="back" href="misc.html">&larr; Back</a>
+
+<article>
+  <h1>If You Think AI Can Solve Everything, You Already Believe $P = NP$</h1>
+  <p class="date">December 3, 2026</p>
+
+  <p>There is a joke going around in math circles: <em>If you want to ace a high school math exam—or even the International Mathematical Olympiad—don't bother grinding practice problems. Just memorize the weights of a 30-billion-parameter model.</em></p>
+
+  <figure>
+    <img class="comic" src="../img/p-np-joke.png" width="560" height="270"
+         alt="A two-panel stick-figure comic. First panel: one person tells another, who is holding a book, &quot;Want to ace the math olympiad? Don't bother grinding practice problems.&quot; Second panel: &quot;Just memorize the weights of a 30-billion-parameter model.&quot; The other person has dropped the book and is reciting: &quot;0.0137, -1.2041, ...&quot;">
+  </figure>
+
+  <p>Most people laugh at this and move on. I think it's worth sitting with it a little longer, because that joke quietly points to two ideas that break what we have treated as obvious for decades:</p>
+
+  <ol>
+    <li>Intelligence is fundamentally about <strong>compression</strong>.</li>
+    <li>There might not be any such thing as <strong>creativity</strong>—at least not the way we usually imagine it.</li>
+  </ol>
+
+  <p>Think back to primary school math competitions. You were never the cool kid if you were just good at memorization. The cool kid was the one who could stare at a weird, unfamiliar problem and pull a "creative" insight out of thin air. We grew up believing that memorization and creative problem-solving lived in completely different parts of the brain.</p>
+
+  <p>Now look at that 30B model. Stored in 16-bit precision, its weights take up about 60 gigabytes. That is nowhere near enough space to act as a giant lookup table for every possible olympiad math problem. Yet frontier models are already <a href="https://arxiv.org/abs/2603.19220">solving IMO-level problems</a> on the fly.</p>
+
+  <p>If a student actually memorized those 60 gigabytes of numbers and ran the math in their head, they wouldn't be reciting an answer key. They would be executing a <strong>deeply compressed, general-purpose algorithm</strong>.</p>
+
+  <p>In information theory, this is the core idea behind <strong>Kolmogorov Complexity</strong> and <strong>Minimum Description Length (MDL)</strong>: the best way to compress a massive dataset is to discover the underlying rules that generated it. Compare memorizing a million digits of $\pi$ with memorizing a 5-line formula that computes $\pi$.</p>
+
+  <p>Memorizing raw answers fails to generalize. Memorizing a maximally compressed representation of the underlying structure, however, produces behavior that is <em>indistinguishable</em> from creativity. What we call a "creative leap" might just be what it feels like when a neural network—biological or artificial—runs a deeply compressed circuit on a new input.</p>
+
+  <h2 id="the-convex-hull-myth">The "Convex Hull" Myth</h2>
+
+  <p>Once you see intelligence as compression, another popular internet take starts to fall apart.</p>
+
+  <p>Scroll through any AI debate online and someone will inevitably say: <em>AI can only interpolate inside the convex hull of human knowledge.</em></p>
+
+  <p>Picture a bunch of pins stuck into a board, with a rubber band stretched around the outside. The critics argue that AI can only blend ideas <em>inside</em> that rubber band—taking weighted averages like $\lambda x + (1 - \lambda) y$—and can never step outside to discover something genuinely new.</p>
+
+  <p>It sounds convincing, right up until you apply the exact same logic to humans.</p>
+
+  <p>We also learn from existing human knowledge. We read the same textbooks, study the same proofs, and absorb centuries of prior heuristics. If learning from a corpus traps an intelligence inside its convex hull, then humans should be trapped there too. And if that's true, <strong>how did the convex hull get built in the first place?</strong></p>
+
+  <p>The rubber-band metaphor fails for three reasons:</p>
+
+  <ul>
+    <li><strong>High-dimensional geometry breaks our 2D intuition.</strong> On a flat board, a cloud of points encloses a big, cozy interior. In high-dimensional spaces, the volume of a finite dataset's convex hull shrinks to practically zero as the number of dimensions grows. As researchers have formalized (<a href="https://arxiv.org/abs/2110.09485"><em>Learning in High Dimension Always Amounts to Extrapolation</em></a>), almost any new query in high-dimensional representation space actually lies <em>outside</em> the convex hull of the training data.</li>
+    <li><strong>Knowledge is a curved manifold, not a flat plane.</strong> Breakthroughs rarely come from averaging two old ideas. They come from following latent structure along a curved manifold, or composing known building blocks in a new way—like using group theory to solve a problem in number theory. Drawing a new connection between distant regions of that manifold doesn't just fill in a gap; it creates something genuinely new.</li>
+    <li><strong>Verifiers break the loop.</strong> Neither humans nor modern AI learn only from static text. What lets an intelligence push past its training distribution is <strong>interaction with an external verifier</strong>—physical experiments, compilers, game engines, or formal proof checkers like Lean.</li>
+  </ul>
+
+  <p>We don't even have to speculate about this anymore. When paired with verifiers, AI systems across multiple labs have already shattered problems that stumped humanity for generations:</p>
+
+  <ul>
+    <li><strong>The Riemann Hypothesis (Anthropic / Claude):</strong> In November 2026, mathematician Levent Alpöge and an internal version of Claude produced a <a href="https://www.nature.com/articles/d41586-026-03812-7">Lean-formalized proof of the Riemann Hypothesis</a> (along with the Generalized Riemann Hypothesis for Dirichlet $L$-functions), independently <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">verified by the Lean FRO and Mathlib Initiative</a>—just weeks after OpenAI proved the <a href="https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/">quasi-Riemann hypothesis</a>.</li>
+    <li><strong>Navier–Stokes Existence and Smoothness (OpenAI):</strong> In September 2026, an internal OpenAI system—running thousands of collaborative agents over 88 hours—produced an <a href="https://openai.com/index/navier-stokes-solution/">analytical proof and Lean formalization</a> showing that 3D fluid dynamics can develop a finite-time singularity under a smooth force, resolving one of the Millennium Prize Problems.</li>
+    <li><strong>Challenging the Exponential Time Hypothesis (<a href="https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf">OpenAI</a> &amp; <a href="https://github.com/anthropics/formal-math/tree/main/eth">Anthropic</a>):</strong> Both labs have announced explicit subexponential-time algorithms proposing disproofs of the Exponential Time Hypothesis—a result that strikes right at the heart of the $P$ vs. $NP$ debate.</li>
+    <li><strong>OpenAI's 722 Manuscripts and Beyond:</strong> Across OpenAI, DeepMind, Anthropic, and independent researchers, AI systems have knocked down long-standing conjectures across mathematics—from the problems in <a href="https://github.com/openai/math">OpenAI's 722-manuscript release</a> and dozens of <a href="https://www.erdosproblems.com/">open Erdős problems</a> to the <a href="https://arxiv.org/abs/2607.15399">cycle double cover conjecture</a> and the existence of <a href="https://arxiv.org/abs/2608.02025">non-sofic groups</a>.</li>
+  </ul>
+
+  <p>None of these are "averages" of human knowledge. They are proof that we already have the core mechanism of intelligence in front of us: learning compressed structure from data and testing new hypotheses against a verifier.</p>
+
+  <h2 id="the-quiet-bet-on-pnp">The Quiet Bet on $P = NP$</h2>
+
+  <p>This is where my own take gets a little more radical.</p>
+
+  <p>If you believe AI will keep scaling, keep compressing, and eventually solve <strong>any</strong> verifiable problem we throw at it—even the hardest, worst-case ones—then you aren't just an AI optimist. <strong>You are already a believer in</strong> $P = NP$<strong>.</strong></p>
+
+  <p>If you aren't a computer scientist, here is the quick version of $P$ vs. $NP$:</p>
+
+  <ul>
+    <li>$P$ is the set of problems a computer can <em>solve</em> quickly—in polynomial time, meaning the runtime grows reasonably (like $n^2$ or $n^3$) as the problem size $n$ gets bigger.</li>
+    <li>$NP$ is the set of problems where, if someone hands you a proposed answer, you can <em>check</em> it quickly—even if finding that answer from scratch seems to require a brute-force search that explodes exponentially.</li>
+  </ul>
+
+  <p>There is also a <a href="https://www.youtube.com/watch?v=rz1INSahE68">cool video from PurpleMind</a> on this.</p>
+
+  <p>Take a classic $NP$-complete problem like <strong>3-Coloring</strong>. Imagine a map (or a graph $G = (V, E)$) with $n$ regions, and you want to color every region red, green, or blue so that no two touching regions share a color.</p>
+
+  <p>Checking a finished map is effortless: just scan the borders in linear time, $O(\vert{}V\vert{} + \vert{}E\vert{})$. Finding a valid coloring from scratch in the worst case is believed to take exponential time.</p>
+
+  <figure id="three-coloring">
+    <svg class="tc-svg" viewBox="13.6 12.4 336.1 251.8" role="group" aria-label="A graph with 10 vertices and 19 edges, each vertex colored red, green or blue">
+      <line class="tc-e" x1="146" y1="152.8" x2="240.3" y2="133.9"/>
+      <line class="tc-e" x1="146" y1="152.8" x2="208.5" y2="237.3"/>
+      <line class="tc-e" x1="146" y1="152.8" x2="50.9" y2="68"/>
+      <line class="tc-e" x1="146" y1="152.8" x2="105" y2="240.2"/>
+      <line class="tc-e" x1="146" y1="152.8" x2="157.1" y2="49.2"/>
+      <line class="tc-e" x1="146" y1="152.8" x2="37.6" y2="197.8"/>
+      <line class="tc-e" x1="240.3" y1="133.9" x2="208.5" y2="237.3"/>
+      <line class="tc-e" x1="240.3" y1="133.9" x2="310.1" y2="225.7"/>
+      <line class="tc-e" x1="240.3" y1="133.9" x2="281.9" y2="36.4"/>
+      <line class="tc-e" x1="240.3" y1="133.9" x2="157.1" y2="49.2"/>
+      <line class="tc-e" x1="240.3" y1="133.9" x2="325.7" y2="113.2"/>
+      <line class="tc-e" x1="208.5" y1="237.3" x2="105" y2="240.2"/>
+      <line class="tc-e" x1="208.5" y1="237.3" x2="310.1" y2="225.7"/>
+      <line class="tc-e" x1="50.9" y1="68" x2="157.1" y2="49.2"/>
+      <line class="tc-e" x1="50.9" y1="68" x2="37.6" y2="197.8"/>
+      <line class="tc-e" x1="105" y1="240.2" x2="37.6" y2="197.8"/>
+      <line class="tc-e" x1="310.1" y1="225.7" x2="325.7" y2="113.2"/>
+      <line class="tc-e" x1="281.9" y1="36.4" x2="157.1" y2="49.2"/>
+      <line class="tc-e" x1="281.9" y1="36.4" x2="325.7" y2="113.2"/>
+      <g class="tc-x" data-k="0"><line x1="146" y1="152.8" x2="240.3" y2="133.9"/><circle cx="193.1" cy="143.3" r="9"/><path d="M189.6,139.8l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="1"><line x1="146" y1="152.8" x2="208.5" y2="237.3"/><circle cx="177.3" cy="195" r="9"/><path d="M173.8,191.5l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x on" data-k="2"><line x1="146" y1="152.8" x2="50.9" y2="68"/><circle cx="98.5" cy="110.4" r="9"/><path d="M95,106.9l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="3"><line x1="146" y1="152.8" x2="105" y2="240.2"/><circle cx="125.5" cy="196.5" r="9"/><path d="M122,193l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="4"><line x1="146" y1="152.8" x2="157.1" y2="49.2"/><circle cx="151.6" cy="101" r="9"/><path d="M148.1,97.5l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="5"><line x1="146" y1="152.8" x2="37.6" y2="197.8"/><circle cx="91.8" cy="175.3" r="9"/><path d="M88.3,171.8l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="6"><line x1="240.3" y1="133.9" x2="208.5" y2="237.3"/><circle cx="224.4" cy="185.6" r="9"/><path d="M220.9,182.1l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x on" data-k="7"><line x1="240.3" y1="133.9" x2="310.1" y2="225.7"/><circle cx="275.2" cy="179.8" r="9"/><path d="M271.7,176.3l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="8"><line x1="240.3" y1="133.9" x2="281.9" y2="36.4"/><circle cx="261.1" cy="85.1" r="9"/><path d="M257.6,81.6l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="9"><line x1="240.3" y1="133.9" x2="157.1" y2="49.2"/><circle cx="198.7" cy="91.5" r="9"/><path d="M195.2,88l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="10"><line x1="240.3" y1="133.9" x2="325.7" y2="113.2"/><circle cx="283" cy="123.6" r="9"/><path d="M279.5,120.1l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="11"><line x1="208.5" y1="237.3" x2="105" y2="240.2"/><circle cx="156.8" cy="238.7" r="9"/><path d="M153.3,235.2l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="12"><line x1="208.5" y1="237.3" x2="310.1" y2="225.7"/><circle cx="259.3" cy="231.5" r="9"/><path d="M255.8,228l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="13"><line x1="50.9" y1="68" x2="157.1" y2="49.2"/><circle cx="104" cy="58.6" r="9"/><path d="M100.5,55.1l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="14"><line x1="50.9" y1="68" x2="37.6" y2="197.8"/><circle cx="44.2" cy="132.9" r="9"/><path d="M40.7,129.4l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="15"><line x1="105" y1="240.2" x2="37.6" y2="197.8"/><circle cx="71.3" cy="219" r="9"/><path d="M67.8,215.5l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="16"><line x1="310.1" y1="225.7" x2="325.7" y2="113.2"/><circle cx="317.9" cy="169.5" r="9"/><path d="M314.4,166l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="17"><line x1="281.9" y1="36.4" x2="157.1" y2="49.2"/><circle cx="219.5" cy="42.8" r="9"/><path d="M216,39.3l7,7m0,-7l-7,7"/></g>
+      <g class="tc-x" data-k="18"><line x1="281.9" y1="36.4" x2="325.7" y2="113.2"/><circle cx="303.8" cy="74.8" r="9"/><path d="M300.3,71.3l7,7m0,-7l-7,7"/></g>
+      <circle class="tc-n" data-i="0" data-c="2" tabindex="0" role="button" aria-label="Vertex 1: green" cx="146" cy="152.8" r="15"/>
+      <circle class="tc-n" data-i="1" data-c="3" tabindex="0" role="button" aria-label="Vertex 2: blue" cx="240.3" cy="133.9" r="15"/>
+      <circle class="tc-n" data-i="2" data-c="1" tabindex="0" role="button" aria-label="Vertex 3: red" cx="208.5" cy="237.3" r="15"/>
+      <circle class="tc-n" data-i="3" data-c="2" tabindex="0" role="button" aria-label="Vertex 4: green" cx="50.9" cy="68" r="15"/>
+      <circle class="tc-n" data-i="4" data-c="3" tabindex="0" role="button" aria-label="Vertex 5: blue" cx="105" cy="240.2" r="15"/>
+      <circle class="tc-n" data-i="5" data-c="3" tabindex="0" role="button" aria-label="Vertex 6: blue" cx="310.1" cy="225.7" r="15"/>
+      <circle class="tc-n" data-i="6" data-c="2" tabindex="0" role="button" aria-label="Vertex 7: green" cx="281.9" cy="36.4" r="15"/>
+      <circle class="tc-n" data-i="7" data-c="1" tabindex="0" role="button" aria-label="Vertex 8: red" cx="157.1" cy="49.2" r="15"/>
+      <circle class="tc-n" data-i="8" data-c="1" tabindex="0" role="button" aria-label="Vertex 9: red" cx="325.7" cy="113.2" r="15"/>
+      <circle class="tc-n" data-i="9" data-c="1" tabindex="0" role="button" aria-label="Vertex 10: red" cx="37.6" cy="197.8" r="15"/>
+      <g class="tc-l" aria-hidden="true">
+        <text data-i="0" x="146" y="152.8">G</text>
+        <text data-i="1" x="240.3" y="133.9">B</text>
+        <text data-i="2" x="208.5" y="237.3">R</text>
+        <text data-i="3" x="50.9" y="68">G</text>
+        <text data-i="4" x="105" y="240.2">B</text>
+        <text data-i="5" x="310.1" y="225.7">B</text>
+        <text data-i="6" x="281.9" y="36.4">G</text>
+        <text data-i="7" x="157.1" y="49.2">R</text>
+        <text data-i="8" x="325.7" y="113.2">R</text>
+        <text data-i="9" x="37.6" y="197.8">R</text>
+      </g>
+    </svg>
+    <p class="tc-status" role="status">&#10007; Checked 19 edges: 2 conflicts.</p>
+  </figure>
+
+  <p>Now look at what an AI model like a Transformer actually is. Every forward pass takes polynomial time in the context length $L$ (roughly $O(L^2 d + L d^2)$). Suppose an AI can take <em>any</em> graph of size $n$, think for a capped, polynomial number of tokens $\text{poly}(n)$, and reliably output a valid 3-coloring whenever one exists.</p>
+
+  <p>That cap on tokens is crucial. With exponentially many tokens, the model could simply brute-force every possible coloring, which would prove nothing. And with no limit at all, it could just keep generating tokens forever—and determining whether an unbounded computation will ever stop is the <strong>Halting Problem</strong>, which Alan Turing proved is mathematically undecidable. You cannot claim a model "solves" a problem if you never know whether it is still thinking or stuck in an infinite loop.</p>
+
+  <p>So if the model halts within a polynomial number of tokens and reliably finds the answer, then <strong>the model itself is a polynomial-time algorithm for an</strong> $NP$<strong>-complete problem.</strong></p>
+
+  <p>Most skeptics dodge this by pointing out the difference between <strong>average-case</strong> and <strong>worst-case</strong> problems. Humans and AI, they argue, only solve <em>structured, average-case</em> instances—the kind of problems nature hands us. Under that view, AI can revolutionize science without ever touching $P$ vs. $NP$.</p>
+
+  <p>Fair enough. <strong>But if you believe AI will one day crack even the worst-case instances</strong>—solving arbitrary, adversarially constructed graphs or inverting cryptographic functions with zero hidden structure—then the escape hatch slams shut. Intelligence cannot outsmart a mathematical lower bound. If a polynomial-time AI can solve any worst-case $NP$ problem, then a polynomial-time algorithm existed all along, and $P = NP$.</p>
+
+  <h2 id="why-can-anything-learn-at-all">Why Can Anything Learn at All?</h2>
+
+  <p>Honestly, I think this goes even deeper than AI. I suspect the very reason <em>anything</em>—human or machine—is able to learn in the first place is tied directly to $P$ vs. $NP$.</p>
+
+  <p>Think about how humans discover a new algorithm. We start by checking examples and verifying patterns. Once we spot the underlying structure, we compress it into a rule. AI does the exact same thing at scale: it ingests verifiable data, compresses the regularities, and outputs generalizable procedures.</p>
+
+  <p>In <strong>Computational Learning Theory</strong> (specifically Leslie Valiant's PAC learning framework), this isn't just a loose analogy—it is a formal equivalence. Learning a concept from data reduces to <strong>Empirical Risk Minimization (ERM)</strong>: given a set of observations, find the smallest, simplest hypothesis (a compact circuit or program) that explains the data.</p>
+
+  <ul>
+    <li><strong>Verifying</strong> whether a candidate rule fits the data is fast ($P$).</li>
+    <li><strong>Finding</strong> the simplest rule that fits the data—essentially automating Occam's Razor—is an $NP$ search problem.</li>
+  </ul>
+
+  <p>Look at the two worlds this leaves us with:</p>
+
+  <ul>
+    <li><strong>If</strong> $P = NP$, checking collapses into finding. Every efficiently verifiable pattern in the universe becomes efficiently learnable. Anything whose solution you can recognize, a bounded intelligence can eventually learn to solve.</li>
+    <li><strong>If</strong> $P \neq NP$ (and specifically if <strong>one-way functions</strong> exist, which is the foundation of modern cryptography), then <strong>pseudorandom functions</strong> exist. These are simple, polynomial-time rules whose outputs are computationally indistinguishable from pure random noise to <em>any</em> polynomial-time learner—human or AI. In that world, there are simple, deterministic laws in the universe that no bounded intelligence can ever learn from data, no matter how much compute you throw at it.</li>
+  </ul>
+
+  <p>Which leaves us with two possibilities.</p>
+
+  <p>Either $P = NP$, and unbounded AI optimism is completely justified—every verifiable problem in math and computer science will eventually yield to bounded computation.</p>
+
+  <p>Or $P \neq NP$, and the only reason humans and AI can learn at all is that <strong>nature isn't actively trying to trick us</strong>. Unlike a cryptographer deliberately scrambling data with SHA-256 to lock out attackers, the universe doesn't design worst-case puzzles to hide its laws. Instead, it hands us structured, low-complexity patterns where compression actually works.</p>
+
+  <p>So the next time someone tells you AI is going to solve <em>everything</em>, ask them if they mean everything in nature, or <em>literally</em> everything. If they mean the latter, welcome them to the club—they're betting&nbsp;on&nbsp;$P = NP$.</p>
+</article>
+
+<script>
+// 3-coloring graph: click a dot to cycle its color; every edge is re-checked after each change.
+(function () {
+  var root = document.getElementById('three-coloring');
+  if (!root) return;
+  var EDGES = [[0,1],[0,2],[0,3],[0,4],[0,7],[0,9],[1,2],[1,5],[1,6],[1,7],[1,8],[2,4],[2,5],[3,7],[3,9],[4,9],[5,8],[6,7],[6,8]];
+  var col = [2,3,1,2,3,3,2,1,1,1]; // 1 = red, 2 = green, 3 = blue
+  var LETTER = ['', 'R', 'G', 'B'], NAME = ['uncolored', 'red', 'green', 'blue'];
+  var status = root.querySelector('.tc-status');
+
+  function each(sel, fn) {
+    Array.prototype.forEach.call(root.querySelectorAll(sel), fn);
+  }
+
+  function render() {
+    each('[data-i]', function (el) {
+      var i = +el.getAttribute('data-i');
+      if (el.tagName.toLowerCase() === 'text') {
+        el.textContent = LETTER[col[i]];
+      } else {
+        el.setAttribute('data-c', col[i]);
+        el.setAttribute('aria-label', 'Vertex ' + (i + 1) + ': ' + NAME[col[i]]);
+      }
+    });
+    var bad = 0;
+    EDGES.forEach(function (e, k) {
+      var on = col[e[0]] === col[e[1]];
+      if (on) bad++;
+      root.querySelector('.tc-x[data-k="' + k + '"]').setAttribute('class', on ? 'tc-x on' : 'tc-x');
+    });
+    status.textContent = bad
+      ? '\u2717 Checked ' + EDGES.length + ' edges: ' + bad + (bad === 1 ? ' conflict.' : ' conflicts.')
+      : '\u2713 Checked ' + EDGES.length + ' edges: no conflicts. A valid 3-coloring.';
+  }
+
+  function cycle(el) {
+    var i = +el.getAttribute('data-i');
+    col[i] = col[i] % 3 + 1;
+    render();
+  }
+
+  each('.tc-n', function (el) {
+    el.addEventListener('click', function () { cycle(el); });
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); cycle(el); }
+    });
+  });
+
+  root.classList.add('tc-live');
+})();
+</script>
+
+</body>
+
+</html>
