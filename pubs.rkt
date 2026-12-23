@@ -124,9 +124,11 @@
 
          [pub-list
           (list
-            (mk-pub "xstack:arxiv2026"
+            (mk-pub "xstack:iclr2027"
                     #:title "XStack: A Benchmark for ML Repo Migration"
-                    #:conference (mk-conference "arXiv preprint" "arXiv 2026")
+                    #:conference (mk-conference
+                                  "International Conference on Learning Representations"
+                                  "ICLR 2027")
                     #:url "https://zlab-princeton.github.io/XStack/"
                     #:paper-url "https://arxiv.org/pdf/2611.08472"
                     #:authors (list chris "Taiming Lu" "Haozhe Chen" "Zhuang Liu"))
